@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { runCanvasWhenVisible } from '../../hooks/runCanvasWhenVisible';
 import {
   renderWaterBody,
   renderSandLayers,
@@ -22,7 +23,6 @@ export const AnimatedOceanSlideBackground: React.FC<AnimatedOceanSlideBackground
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let time = 0;
 
     const handleResize = () => {
@@ -56,14 +56,12 @@ export const AnimatedOceanSlideBackground: React.FC<AnimatedOceanSlideBackground
 
       // bubbles
       renderBubbles(ctx, width, waterMinY, waterMaxY, time);
-
-      animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const stopAnimation = runCanvasWhenVisible(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stopAnimation();
       window.removeEventListener('resize', handleResize);
     };
   }, [depthLevel]);

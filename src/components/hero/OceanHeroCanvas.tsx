@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
+import { runCanvasWhenVisible } from '../../hooks/runCanvasWhenVisible';
 
 export interface OceanHeroHandle {
   triggerSplash: (x: number, y: number, intensity?: number) => void;
@@ -30,7 +31,6 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const dropletsRef = useRef<SplashDroplet[]>([]);
     const ripplesRef = useRef<WaterRipple[]>([]);
-    const animRef = useRef<number | null>(null);
     const timeRef = useRef<number>(0);
 
     const triggerSplash = (clientX: number, clientY: number, intensity: number = 1) => {
@@ -277,15 +277,13 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
           ctx.fill();
           ctx.restore();
         }
-
-        animRef.current = requestAnimationFrame(render);
       };
 
-      animRef.current = requestAnimationFrame(render);
+      const stopAnimation = runCanvasWhenVisible(canvas, render);
 
       return () => {
         isRunning = false;
-        if (animRef.current) cancelAnimationFrame(animRef.current);
+        stopAnimation();
         window.removeEventListener('resize', handleResize);
       };
     }, []);

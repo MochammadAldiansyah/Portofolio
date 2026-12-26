@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { runCanvasWhenVisible } from '../../hooks/runCanvasWhenVisible';
 
 interface SplashDroplet {
   x: number;
@@ -31,7 +32,6 @@ export const ContactOceanCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let time = 0;
 
     // rising bubbles
@@ -294,14 +294,12 @@ export const ContactOceanCanvas: React.FC = () => {
       ctx.closePath();
       ctx.fill();
       ctx.restore();
-
-      animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const stopAnimation = runCanvasWhenVisible(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stopAnimation();
       window.removeEventListener('resize', handleResize);
       if (parent) {
         parent.removeEventListener('click', handleClick);

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { runCanvasWhenVisible } from '../../hooks/runCanvasWhenVisible';
 
 export const JourneyOceanCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -9,7 +10,6 @@ export const JourneyOceanCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
     let time = 0;
 
     // bubbles
@@ -193,14 +193,12 @@ export const JourneyOceanCanvas: React.FC = () => {
         ctx.stroke();
       }
       ctx.restore();
-
-      animId = requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    const stopAnimation = runCanvasWhenVisible(canvas, render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stopAnimation();
       window.removeEventListener('resize', handleResize);
     };
   }, []);
