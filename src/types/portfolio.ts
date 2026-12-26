@@ -48,6 +48,16 @@ export interface ExperienceItem {
   tech: string[];
 }
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  imageUrl: string;
+  credentialUrl?: string;
+  skills?: string[];
+}
+
 export interface ProfileData {
   name: string;
   tagline: string;

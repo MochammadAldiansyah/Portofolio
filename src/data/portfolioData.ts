@@ -1,4 +1,4 @@
-import type { ProfileData, Project, TechItem, ExperienceItem } from '../types/portfolio';
+import type { ProfileData, Project, TechItem, ExperienceItem, CertificateItem } from '../types/portfolio';
 
 export const profileData: ProfileData = {
   name: 'Mochammad Aldiansyah',
@@ -323,5 +323,34 @@ export const experienceData: ExperienceItem[] = [
     ],
     tech: ['Laravel', 'PHP', 'JavaScript', 'MySQL', 'Tailwind CSS', 'Interactive Maps']
   }
- 
+
+];
+
+// Ganti entri di bawah dengan sertifikat asli. Taruh gambar di public/certificates/
+// lalu samakan `imageUrl` dengan nama filenya.
+export const certificateData: CertificateItem[] = [
+  {
+    id: 'cert-placeholder-1',
+    title: 'Judul Sertifikat 1',
+    issuer: 'Nama Penerbit',
+    year: '2026',
+    imageUrl: '/certificates/sertifikat-1.webp',
+    skills: ['Kategori', 'Bidang']
+  },
+  {
+    id: 'cert-placeholder-2',
+    title: 'Judul Sertifikat 2',
+    issuer: 'Nama Penerbit',
+    year: '2026',
+    imageUrl: '/certificates/sertifikat-2.webp',
+    skills: ['Kategori', 'Bidang']
+  },
+  {
+    id: 'cert-placeholder-3',
+    title: 'Judul Sertifikat 3',
+    issuer: 'Nama Penerbit',
+    year: '2025',
+    imageUrl: '/certificates/sertifikat-3.webp',
+    skills: ['Kategori', 'Bidang']
+  }
 ];

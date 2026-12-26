@@ -18,6 +18,7 @@ export const NavigationBar: React.FC = () => {
     { label: 'Tech Stack', id: 'stack' },
     { label: 'Aktivitas', id: 'activity' },
     { label: 'Milestone', id: 'journey' },
+    { label: 'Sertifikat', id: 'certificates' },
     { label: 'Kontak', id: 'contact' },
   ];
 
@@ -109,11 +110,10 @@ export const NavigationBar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#02587a]/92 backdrop-blur-xl border-b border-[#38bdf8]/35 py-3 shadow-[0_8px_32px_rgba(2,88,122,0.45)]'
-          : 'bg-transparent py-4 sm:py-5'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
+        ? 'bg-[#02587a]/92 backdrop-blur-xl border-b border-[#38bdf8]/35 py-3 shadow-[0_8px_32px_rgba(2,88,122,0.45)]'
+        : 'bg-transparent py-4 sm:py-5'
+        }`}
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         <button
@@ -151,9 +151,8 @@ export const NavigationBar: React.FC = () => {
                 className="relative z-10 px-4 py-1.5 rounded-full text-sm font-semibold transition-colors cursor-pointer group select-none"
               >
                 <span
-                  className={`block wave-text-half ${
-                    isActive ? 'is-active' : ''
-                  }`}
+                  className={`block wave-text-half ${isActive ? 'is-active' : ''
+                    }`}
                 >
                   {item.label}
                 </span>

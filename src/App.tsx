@@ -22,6 +22,9 @@ const GithubActivitySection = lazy(() =>
 const JourneyTimeline = lazy(() =>
   import('./components/journey/JourneyTimeline').then((m) => ({ default: m.JourneyTimeline })),
 );
+const CertificateSection = lazy(() =>
+  import('./components/certificates/CertificateSection').then((m) => ({ default: m.CertificateSection })),
+);
 const ContactSection = lazy(() =>
   import('./components/contact/ContactSection').then((m) => ({ default: m.ContactSection })),
 );
@@ -51,6 +54,7 @@ export function App() {
           <TechGrid onOpenProject={setActiveModalProject} />
           <GithubActivitySection />
           <JourneyTimeline />
+          <CertificateSection />
           <ContactSection />
         </Suspense>
       </main>

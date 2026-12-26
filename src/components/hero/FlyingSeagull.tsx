@@ -172,6 +172,7 @@ export const FlyingSeagull: React.FC = () => {
             <circle cx="44.5" cy="19.5" r="0.6" fill="#FFFFFF" />
 
             <motion.path
+              initial={{ d: 'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z' }}
               animate={{
                 d: [
                   'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z',
@@ -201,9 +202,8 @@ export const FlyingSeagull: React.FC = () => {
               initial={{ opacity: 0, scale: 0.75, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.75, y: 6 }}
-              className={`absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#0284c7] text-[11px] font-bold shadow-lg border border-[#38bdf8] whitespace-nowrap backdrop-blur-xs flex items-center gap-1 ${
-                direction === 'rtl' ? '-scale-x-100' : 'scale-x-100'
-              }`}
+              className={`absolute -top-9 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/95 text-[#0284c7] text-[11px] font-bold shadow-lg border border-[#38bdf8] whitespace-nowrap backdrop-blur-xs flex items-center gap-1 ${direction === 'rtl' ? '-scale-x-100' : 'scale-x-100'
+                }`}
             >
               <span>{currentQuip}</span>
             </motion.div>
