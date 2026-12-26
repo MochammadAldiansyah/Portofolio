@@ -63,7 +63,7 @@ export const techStackData: TechItem[] = [
     color: '#ef4444',
     roleTag: 'Server-Side Template',
     usageContext: 'Server-rendered templating integrated tightly with Laravel',
-    projectLinks: ['noekarta', 'bioguard']
+    projectLinks: ['noekarta', 'portal-pkl']
   },
 
   // backend engine layer
@@ -75,7 +75,7 @@ export const techStackData: TechItem[] = [
     color: '#ef4444',
     roleTag: 'MVC & REST Engine',
     usageContext: 'Robust MVC applications, REST APIs, authentication, RBAC, and transactions',
-    projectLinks: ['noekarta', 'bioguard']
+    projectLinks: ['noekarta', 'portal-pkl']
   },
   {
     name: 'PHP',
@@ -85,7 +85,7 @@ export const techStackData: TechItem[] = [
     color: '#777bb4',
     roleTag: 'Server Language',
     usageContext: 'Primary server-side language across all Laravel-based web platforms',
-    projectLinks: ['noekarta', 'bioguard']
+    projectLinks: ['noekarta', 'portal-pkl']
   },
   {
     name: 'Node.js',
@@ -107,7 +107,7 @@ export const techStackData: TechItem[] = [
     color: '#0284c7',
     roleTag: 'Relational DB',
     usageContext: 'Relational data modeling, migrations, ACID transactions, and optimized indexing',
-    projectLinks: ['noekarta', 'bioguard']
+    projectLinks: ['noekarta', 'portal-pkl']
   },
   {
     name: 'Eloquent ORM',
@@ -117,7 +117,7 @@ export const techStackData: TechItem[] = [
     color: '#ef4444',
     roleTag: 'Laravel ORM',
     usageContext: 'Expressive relationships, query building, and migration-driven schema design',
-    projectLinks: ['noekarta', 'bioguard']
+    projectLinks: ['noekarta', 'portal-pkl']
   }
 ];
 
@@ -202,42 +202,46 @@ export const projectsData: Project[] = [
     ]
   },
   {
-    id: 'bioguard',
-    title: 'BioGuard',
-    subtitle: 'Platform Konservasi Digital Berbasis Artificial Intelligence',
+    id: 'portal-pkl',
+    title: 'Portal PKL',
+    subtitle: 'Platform Terpadu Penempatan dan Pengelolaan Praktik Kerja Lapangan',
     category: 'fullstack',
-    summary: 'Platform untuk memantau, melindungi, dan mendata keanekaragaman hayati secara real-time dengan dukungan kecerdasan artifisial.',
-    description: 'BioGuard dibangun di atas Laravel 12 dan PHP 8.2+ sebagai platform konservasi digital. Tujuannya menjadi wadah terpusat untuk pendataan flora & fauna serta upaya perlindungan biodiversitas.',
+    summary: 'Platform yang menghubungkan siswa dengan lowongan PKL dan membantu sekolah serta perusahaan mengelola proses praktik kerja dalam satu sistem.',
+    description: 'Portal PKL menyatukan pencarian dan pengajuan lowongan praktik kerja lapangan dengan administrasi kegiatan PKL. Siswa dapat menemukan peluang yang sesuai, perusahaan mengelola lowongan dan peserta, sementara sekolah memantau siswa serta kelas melalui dashboard berbasis peran.',
     architecture: [
-      'Backend Laravel 12 dengan PHP 8.2+',
-      'Pendekatan AI-powered untuk analisis & pendataan biodiversitas',
-      'Pemisahan bersih antara lapisan data, logika bisnis, dan antarmuka',
-      'Struktur proyek Laravel modern yang siap dikembangkan'
+      'Aplikasi server-rendered Laravel dengan Blade dan Vite',
+      'Akses dashboard dibagi berdasarkan peran siswa, perusahaan, sekolah, pembimbing, dan admin',
+      'Alur lowongan dan pengajuan PKL terhubung dengan pengelolaan peserta',
+      'Absensi dan jurnal kegiatan PKL dicatat melalui dashboard online'
     ],
     stack: [
-      'Laravel 12',
-      'PHP 8.2+',
+      'Laravel 13',
+      'PHP 8.4',
       'Blade',
       'JavaScript',
       'MySQL',
-      'AI'
+      'Tailwind CSS',
+      'Vite',
+      'Laravel Breeze',
+      'Spatie Laravel Permission'
     ],
     highlights: [
-      'Konsep konservasi biodiversitas dengan pendekatan AI',
-      'Dibangun di atas Laravel 12 (versi terbaru)',
-      'Pendataan flora & fauna terpusat'
+      'Pencarian lowongan PKL dan pengajuan secara online',
+      'Dashboard terpisah untuk siswa, perusahaan, sekolah, pembimbing, dan admin',
+      'Pengelolaan peserta, absensi, serta jurnal kegiatan PKL',
+      'Informasi perusahaan dan mitra PKL dalam satu portal'
     ],
-    challenges: 'Merancang fondasi platform konservasi yang skalabel sambil menyiapkan integrasi lapisan AI di atas Laravel modern.',
+    challenges: 'Menyatukan alur PKL dari pencarian lowongan sampai pencatatan kegiatan, sambil menjaga setiap jenis pengguna hanya mengakses dashboard dan tindakan yang sesuai dengan perannya.',
     role: 'Full-Stack Web Developer',
-    demoUrl: 'https://dinacom-app-707456965645.asia-southeast2.run.app/',
-    githubUrl: 'https://github.com/MochammadAldiansyah/appBioGuard',
-    imageUrl: '/projects/bioguard.webp',
+    demoUrl: 'https://portalpekael.up.railway.app/',
+    githubUrl: 'https://github.com/MochammadAldiansyah/Project_UKK',
+    imageUrl: '/projects/portal-pkl.webp',
     imageFit: 'cover',
     featured: true,
     metrics: [
-      { label: 'Framework', value: 'Laravel 12' },
-      { label: 'Konsep', value: 'AI Conservation' },
-      { label: 'Stack', value: 'PHP · Blade' }
+      { label: 'Framework', value: 'Laravel 13' },
+      { label: 'Akses', value: '5 Peran Pengguna' },
+      { label: 'Fitur PKL', value: 'Lowongan · Absensi · Jurnal' }
     ]
   }
 ];
@@ -290,21 +294,21 @@ export const experienceData: ExperienceItem[] = [
     tech: ['Laravel', 'PHP', 'MySQL', 'React.js', 'JavaScript', 'Tailwind CSS']
   },
   {
-    id: 'project-bioguard',
+    id: 'project-portal-pkl',
     period: '2026',
     role: 'Full-Stack Web Developer',
-    organization: 'BioGuard — Platform Konservasi Digital Berbasis AI',
+    organization: 'Portal PKL — Platform Terpadu Praktik Kerja Lapangan',
     badge: 'Project',
     category: 'project',
     description:
-      'Platform konservasi digital inovatif yang memanfaatkan AI untuk memantau, melindungi, dan mendata keanekaragaman hayati secara real-time. Mengintegrasikan Computer Vision untuk identifikasi spesies dan analisis data lingkungan berbasis satelit.',
+      'Membangun Portal PKL untuk membantu siswa menemukan dan mengajukan lowongan praktik kerja, serta menyediakan alur pengelolaan peserta dan aktivitas PKL bagi perusahaan dan sekolah.',
     highlights: [
-      'Integrasi Computer Vision untuk Identifikasi Spesies',
-      'Analisis Data Lingkungan Berbasis Satelit',
-      'Deployment ke Platform Cloud',
-      'Solusi pemantauan lingkungan real-time yang lebih cepat & murah'
+      'Alur pencarian dan pengajuan lowongan PKL online',
+      'Dashboard dengan akses berdasarkan peran pengguna',
+      'Pengelolaan data peserta, absensi, dan jurnal PKL',
+      'Deployment aplikasi web ke Railway'
     ],
-    tech: ['Laravel', 'PHP', 'Artificial Intelligence', 'Computer Vision', 'MySQL', 'Cloud Deployment']
+    tech: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'MySQL', 'Vite', 'Railway']
   },
   {
     id: 'project-noekarta',
@@ -326,31 +330,53 @@ export const experienceData: ExperienceItem[] = [
 
 ];
 
-// Ganti entri di bawah dengan sertifikat asli. Taruh gambar di public/certificates/
-// lalu samakan `imageUrl` dengan nama filenya.
 export const certificateData: CertificateItem[] = [
   {
-    id: 'cert-placeholder-1',
-    title: 'Judul Sertifikat 1',
-    issuer: 'Nama Penerbit',
-    year: '2026',
-    imageUrl: '/certificates/sertifikat-1.webp',
-    skills: ['Kategori', 'Bidang']
-  },
-  {
-    id: 'cert-placeholder-2',
-    title: 'Judul Sertifikat 2',
-    issuer: 'Nama Penerbit',
-    year: '2026',
-    imageUrl: '/certificates/sertifikat-2.webp',
-    skills: ['Kategori', 'Bidang']
-  },
-  {
-    id: 'cert-placeholder-3',
-    title: 'Judul Sertifikat 3',
-    issuer: 'Nama Penerbit',
+    id: 'hummatech-ai-creativity-awakens',
+    title: 'AI & Creativity Awakens',
+    issuer: 'Hummatech',
     year: '2025',
-    imageUrl: '/certificates/sertifikat-3.webp',
-    skills: ['Kategori', 'Bidang']
+    imageUrl: '/certificates/hummatech-ai-creativity-awakens.webp',
+    skills: ['AI', 'Kreativitas']
+  },
+  {
+    id: 'nusantara-digital-city-2026',
+    title: 'Kompetisi Website Nusantara Digital City 2026',
+    issuer: 'Media Cloud Indonesia',
+    year: '2026',
+    imageUrl: '/certificates/nusantara-digital-city-2026.webp',
+    skills: ['Kompetisi Website']
+  },
+  {
+    id: 'innovation-competition-grand-finalist',
+    title: 'Innovation Competition — Grand Finalist',
+    issuer: 'Jagoan Hosting Innovation Competition',
+    year: '2026',
+    imageUrl: '/certificates/innovation-competition-grand-finalist.webp',
+    skills: ['Inovasi', 'Kompetisi']
+  },
+  {
+    id: 'kelas-industri-terbaik-3',
+    title: 'Penghargaan Terbaik ke-3 — Kelas Industri',
+    issuer: 'Kelas Industri',
+    year: '2026',
+    imageUrl: '/certificates/kelas-industri-terbaik-3.webp',
+    skills: ['Laravel', 'Web Programming']
+  },
+  {
+    id: 'open-z-techpreneur-2026',
+    title: 'Open-Z Techpreneur: Digital Solutions for a Sustainable Future',
+    issuer: 'Telkom University',
+    year: '2026',
+    imageUrl: '/certificates/open-z-techpreneur-2026.webp',
+    skills: ['Techpreneur', 'Digital Solutions']
+  },
+  {
+    id: 'imphnen-member-2026',
+    title: 'Sertifikat Member Resmi',
+    issuer: 'IMPHNEN',
+    year: '2026',
+    imageUrl: '/certificates/imphnen-member-2026.webp',
+    skills: ['Komunitas']
   }
 ];
