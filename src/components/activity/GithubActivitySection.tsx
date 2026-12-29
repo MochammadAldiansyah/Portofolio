@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GitCommit, Calendar, Flame, ExternalLink, RefreshCw } from 'lucide-react';
+import { Box, GitCommit, Calendar, Flame, ExternalLink, RefreshCw } from 'lucide-react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
 import { useGithubContributions } from '../../hooks/useGithubContributions';
 import { GithubHeatmapGrid } from './GithubHeatmapGrid';
+import { GithubSkylineModal } from './GithubSkylineModal';
 import { profileData } from '../../data/portfolioData';
 
 const formatIndonesianDateShort = (dateString: string): string => {
@@ -19,6 +20,8 @@ export const GithubActivitySection: React.FC = () => {
   const username = githubUrl.split('/').filter(Boolean).pop() || 'MochammadAldiansyah';
 
   const { data, loading, error, selectedYear, setSelectedYear, stats } = useGithubContributions(username);
+  const [skylineOpen, setSkylineOpen] = React.useState(false);
+  const closeSkyline = React.useCallback(() => setSkylineOpen(false), []);
 
   const formatYearLabel = (yearKey: string): string => {
     if (yearKey === 'lastYear') return '1 Tahun Terakhir';
@@ -121,6 +124,17 @@ export const GithubActivitySection: React.FC = () => {
 
           {/* error state or heatmap grid */}
           <div className="py-4 sm:py-6">
+            <div className="mb-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setSkylineOpen(true)}
+                disabled={loading || !!error || !data?.contributions.length}
+                aria-haspopup="dialog"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0f172a] bg-[#0f172a] px-3.5 py-2 font-mono text-xs font-bold text-[#fffdf5] shadow-[3px_3px_0px_#0284c7] transition-all hover:-translate-y-0.5 hover:bg-[#123559] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284c7] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+              >
+                <Box className="h-4 w-4 text-[#38bdf8]" /> Lihat Grafik 3D
+              </button>
+            </div>
             {error ? (
               <div className="p-6 rounded-2xl bg-[#fef2f2] border border-[#fecaca] text-center">
                 <p className="text-sm text-[#b91c1c] font-medium">
@@ -204,6 +218,14 @@ export const GithubActivitySection: React.FC = () => {
           </div>
         </motion.div>
       </div>
+      {skylineOpen && data && !loading && !error && (
+        <GithubSkylineModal
+          contributions={data.contributions}
+          username={username}
+          period={formatYearLabel(selectedYear)}
+          onClose={closeSkyline}
+        />
+      )}
     </section>
   );
 };
