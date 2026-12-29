@@ -1,0 +1,168 @@
+.comic-certificates {
+  position: relative;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#6b54202b 1px, transparent 1px);
+  background-size: 5px 5px;
+  border-top: 2px solid var(--ink);
+}
+.cert-inner {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(28px, 5vw, 72px) clamp(16px, 5vw, 72px) clamp(70px, 9vw, 120px);
+}
+.cert-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 clamp(20px, 3vw, 40px);
+}
+.cert-header-copy { min-width: 0; }
+.cert-kicker, .cert-panel-bar, .cert-issuer, .cert-rule, .cert-end {
+  font: 12px/1.4 "Special Elite", "Courier New", monospace;
+  letter-spacing: .07em;
+}
+.cert-kicker, .cert-issuer { color: var(--red); }
+.cert-header h2 {
+  margin: 8px 0;
+  font: italic 400 clamp(52px, 10vw, 140px)/.95 "IM Fell English", Georgia, serif;
+  letter-spacing: -.05em;
+}
+.cert-header p { margin: 12px 0 0; font-size: clamp(14px, 1.5vw, 19px); line-height: 1.5; max-width: 48ch; }
+.cert-seal { width: clamp(68px, 15vw, 185px); flex-shrink: 0; color: var(--red); transform: rotate(-13deg); }
+.cert-rule {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 42px);
+  padding-top: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.cert-panel {
+  min-width: 0;
+  grid-column: span 7;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.cert-panel-1, .cert-panel-2 { grid-column: span 5; }
+.cert-panel-3 { grid-column: span 7; }
+.cert-panel:nth-child(even) { margin-top: clamp(18px, 4vw, 56px); }
+.cert-panel-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.cert-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(6px, 1vw, 14px);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background-color: #d8c7a4;
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #0b0a0914 5px 6px);
+  cursor: zoom-in;
+}
+.cert-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 1132;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--ink);
+}
+.cert-expand {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  font: 20px/1 Georgia, serif;
+}
+.cert-caption { padding: clamp(10px, 1.5vw, 20px); }
+.cert-caption h3, .cert-dialog-header h3 {
+  margin: 4px 0 0;
+  font: italic 400 clamp(21px, 2.4vw, 34px)/1.12 "IM Fell English", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.cert-end { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: var(--red); }
+.cert-end span { flex: 1; height: 1px; background: currentColor; }
+.cert-motion .cert-reveal:not(.cert-revealed) { opacity: 0; transform: translateY(20px); }
+.cert-motion .cert-revealed { animation: cert-reveal-in .75s cubic-bezier(.2,.75,.2,1) both; }
+@keyframes cert-reveal-in {
+  from { opacity: 0; transform: translateY(20px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 -8px -8px 0); }
+}
+.cert-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(960px, calc(100% - 28px));
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cert-dialog::backdrop { background: rgb(11 10 9 / 72%); }
+.cert-dialog[open] { animation: cert-open .45s cubic-bezier(.2,.75,.2,1) both; }
+.cert-dialog.cert-closing { animation: cert-close .3s ease-in both; }
+.cert-dialog-content { padding: clamp(12px, 2.5vw, 30px); }
+.cert-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cert-dialog-close, .cert-dialog-actions button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  font: 24px/1 Georgia, serif;
+  cursor: pointer;
+}
+.cert-full-image { display: block; width: 100%; max-height: 62dvh; object-fit: contain; background: #d8c7a4; border: 1px solid var(--ink); }
+.cert-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; }
+.cert-dialog-actions a { margin-left: auto; color: var(--red); }
+.cert-image-button:focus-visible, .cert-dialog button:focus-visible, .cert-dialog a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@keyframes cert-open {
+  from { clip-path: inset(0 100% 0 0); transform: perspective(1000px) rotateY(-8deg); }
+  to { clip-path: inset(0 0 0 0); transform: perspective(1000px) rotateY(0); }
+}
+@keyframes cert-close {
+  from { clip-path: inset(0 0 0 0); opacity: 1; }
+  to { clip-path: inset(0 100% 0 0); opacity: .6; }
+}
+@media (max-width: 700px) {
+  .cert-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .cert-panel, .cert-panel-1, .cert-panel-2, .cert-panel-3 { grid-column: 1; }
+  .cert-panel:nth-child(even) { margin-top: 0; }
+  .cert-header { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-motion .cert-reveal { opacity: 1; transform: none; clip-path: none; animation: none; }
+  .cert-dialog[open], .cert-dialog.cert-closing { animation: none; }
+}

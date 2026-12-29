@@ -16,13 +16,8 @@ import {
 } from 'lucide-react';
 import { useClipboard } from '../../hooks/useClipboard';
 import { profileData } from '../../data/portfolioData';
+import { inquiryTopics } from '../../data/contactTopics';
 import { ContactOceanCanvas } from './ContactOceanCanvas';
-
-const inquiryTopics = [
-  { id: 'web', label: 'Full-Stack Web', subject: 'Inquiry: Full-Stack Web Development' },
-  { id: 'frontend', label: 'Frontend (Vue)', subject: 'Inquiry: Vue Frontend Development' },
-  { id: 'collab', label: 'Diskusi Santai', subject: 'Inquiry: Collaboration & Discussion' }
-];
 
 export const ContactSection: React.FC = () => {
   const { copied, copy } = useClipboard();

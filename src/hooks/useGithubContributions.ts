@@ -27,6 +27,7 @@ export const useGithubContributions = (username: string) => {
   const [data, setData] = useState<ContributionResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -92,7 +93,7 @@ export const useGithubContributions = (username: string) => {
     return () => {
       isMounted = false;
     };
-  }, [username, selectedYear]);
+  }, [username, selectedYear, attempt]);
 
   const stats: ContributionStats = useMemo(() => {
     if (!data || !data.contributions || data.contributions.length === 0) {
@@ -143,6 +144,7 @@ export const useGithubContributions = (username: string) => {
     error,
     selectedYear,
     setSelectedYear,
+    retry: () => setAttempt(value => value + 1),
     stats
   };
 };

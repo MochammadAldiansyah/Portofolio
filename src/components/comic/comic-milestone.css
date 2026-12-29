@@ -1,0 +1,217 @@
+.comic-journey {
+  position: relative;
+  color: var(--ink);
+  background: var(--paper);
+  background-image: radial-gradient(#6b542024 .8px, transparent 1px);
+  background-size: 4px 4px;
+}
+.journey-intro-track { position: relative; }
+.journey-intro-stage { display: grid; place-items: center; min-height: 48svh; overflow: hidden; }
+.journey-intro-motion { height: 230svh; }
+.journey-intro-motion .journey-intro-stage { position: sticky; top: 0; height: 100svh; }
+.journey-intro-content {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 5vw, 80px);
+}
+.journey-intro-title h2 {
+  margin: 12px 0 4px;
+  font: italic 400 clamp(60px, 10vw, 144px)/.94 "IM Fell English", Georgia, serif;
+  letter-spacing: -.055em;
+}
+.journey-intro-title p { margin: 10px 0 0; font-size: clamp(16px, 1.7vw, 23px); line-height: 1.5; }
+.journey-intro-motion .journey-intro-title {
+  opacity: var(--journey-title-opacity, 0);
+  transform: translateY(var(--journey-title-rise, 25px));
+}
+.journey-intro-content .journey-compass-wrap {
+  width: clamp(74px, 16vw, 190px);
+  transform: none;
+}
+.journey-intro-motion .journey-intro-content .journey-compass-wrap { opacity: var(--journey-title-opacity, 0); }
+.journey-map-page { display: none; }
+.journey-intro-motion .journey-map-page {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  background-color: #e3d2ab;
+  background-image: linear-gradient(#705b3622 1px, transparent 1px), linear-gradient(90deg, #705b3622 1px, transparent 1px), radial-gradient(#382d1d30 1px, transparent 1.2px);
+  background-size: 40px 40px, 40px 40px, 5px 5px;
+  clip-path: inset(0 var(--map-cut, 100%) 0 0);
+  pointer-events: none;
+}
+.journey-map-page::after {
+  content: "";
+  position: absolute;
+  inset: clamp(12px, 3vw, 42px);
+  border: 2px solid #58452b90;
+  pointer-events: none;
+}
+.journey-map-view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.journey-map-portrait { display: none; }
+.journey-map-contours { opacity: .2; }
+.journey-map-trace { stroke-dasharray: 1; stroke-dashoffset: var(--trace-offset, 1); }
+.journey-map-caption, .journey-map-key {
+  position: absolute;
+  z-index: 1;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.journey-map-caption { top: 8%; left: 6%; padding: 8px 14px 10px; }
+.journey-map-caption small, .journey-map-key { font: 12px "Special Elite", "Courier New", monospace; }
+.journey-map-caption small { display: block; color: var(--red); }
+.journey-map-caption strong { display: block; font: italic 400 clamp(30px, 4vw, 62px)/1 "IM Fell English", Georgia, serif; }
+.journey-map-key { bottom: 8%; right: 6%; padding: 7px 10px; }
+.journey-map-nib { opacity: .9; }
+.journey-intro-motion .journey-compass-needle {
+  transform-box: view-box;
+  transform-origin: 70px 70px;
+  transform: rotate(var(--compass-turn, -270deg));
+  transition: transform .2s cubic-bezier(.2,.7,.2,1);
+}
+.journey-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 58px) clamp(16px, 5vw, 72px) clamp(60px, 8vw, 110px);
+}
+.journey-compass-wrap {
+  width: clamp(82px, 16vw, 180px);
+  flex: 0 0 auto;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: none;
+}
+.journey-compass { display: block; width: 100%; height: auto; }
+.journey-list { position: relative; display: grid; gap: clamp(25px, 4vw, 58px); }
+.journey-route, .journey-route-mobile {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.journey-route { left: 50%; width: 64px; transform: translateX(-50%); }
+.journey-route-mobile { display: none; }
+.journey-route-base { fill: none; stroke: #a99574; stroke-width: 2; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+.journey-route-ink { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+.journey-stop {
+  --entry-x: -36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(54px, 8vw, 112px);
+  position: relative;
+}
+.journey-stop-right { --entry-x: 36px; }
+.journey-node {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transform: translateX(-50%) rotate(-5deg);
+  border: 2px solid var(--ink);
+  background: var(--red);
+  color: var(--cream);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 14px "Special Elite", "Courier New", monospace;
+}
+.journey-margin {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 14px;
+  color: var(--red);
+}
+.journey-margin span { display: block; font: 12px "Special Elite", "Courier New", monospace; letter-spacing: .08em; }
+.journey-margin strong {
+  display: block;
+  margin-top: 7px;
+  font: italic 400 clamp(28px, 4.4vw, 62px)/1 "IM Fell English", Georgia, serif;
+}
+.journey-stop-right .journey-margin { grid-column: 1; text-align: right; }
+.journey-card {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.journey-stop-right .journey-card { grid-column: 2; }
+.journey-art-frame {
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background-color: #dfc99e;
+  background-image: radial-gradient(#382d1d38 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+.journey-art { width: 100%; max-height: 245px; display: block; }
+.journey-copy { padding: clamp(15px, 2.4vw, 32px); }
+.journey-meta, .journey-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.journey-meta span, .journey-tags span {
+  padding: 4px 7px;
+  border: 1.5px solid var(--ink);
+  font: 12px/1.3 "Special Elite", "Courier New", monospace;
+}
+.journey-meta span:first-child { background: var(--ink); color: var(--cream); }
+.journey-copy h3 {
+  margin: 14px 0 4px;
+  font: italic 400 clamp(28px, 3.4vw, 49px)/1.05 "IM Fell English", Georgia, serif;
+  letter-spacing: -.035em;
+}
+.journey-copy p { margin: 9px 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; }
+.journey-copy .journey-org { color: var(--red); font-size: clamp(14px, 1.2vw, 17px); }
+.journey-highlights { padding-left: 19px; margin: 14px 0; font-size: 14px; line-height: 1.5; list-style: square; }
+.journey-highlights li + li { margin-top: 4px; }
+.journey-tags { margin-top: 15px; }
+.journey-tags span { background: var(--paper); }
+.journey-motion .journey-reveal:not(.journey-visible) .journey-card { opacity: 0; transform: translateX(var(--entry-x, -36px)); }
+.journey-motion .journey-reveal:not(.journey-visible) .journey-node { opacity: 0; }
+.journey-motion .journey-visible .journey-card {
+  animation: journey-card-in .85s cubic-bezier(.16,.8,.22,1) both;
+}
+.journey-motion .journey-visible .journey-node { animation: journey-node-in .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes journey-card-in {
+  from { opacity: 0; transform: translateX(var(--entry-x, -36px)) rotate(-1.5deg); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes journey-node-in {
+  from { opacity: 0; transform: translateX(-50%) scale(.3) rotate(-35deg); }
+  to { opacity: 1; transform: translateX(-50%) scale(1) rotate(-5deg); }
+}
+@media (max-width: 740px) {
+  .journey-intro-title h2 { font-size: clamp(48px, 12vw, 78px); }
+  .journey-intro-content { gap: 12px; padding: 20px 16px; }
+  .journey-intro-title h2 { font-size: clamp(42px, 12vw, 78px); }
+  .journey-map-landscape { display: none; }
+  .journey-map-portrait { display: block; }
+  .journey-map-caption { top: 5%; left: 6%; }
+  .journey-map-key { bottom: 5%; right: 6%; }
+  .journey-route { display: none; }
+  .journey-route-mobile { display: block; left: 0; width: 26px; }
+  .journey-stop, .journey-stop-right { --entry-x: -22px; display: block; padding-left: 36px; }
+  .journey-node { left: 13px; width: 28px; height: 28px; top: 16px; font-size: 11px; }
+  .journey-margin { display: none; }
+  .journey-copy { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-intro-track { height: auto; }
+  .journey-intro-motion .journey-intro-stage { position: relative; height: auto; }
+  .journey-intro-motion .journey-intro-title { opacity: 1; transform: none; }
+  .journey-intro-motion .journey-map-page { display: none; }
+  .journey-intro-motion .journey-intro-content .journey-compass-wrap { opacity: 1; }
+  .journey-intro-motion .journey-compass-needle { transform: none; transition: none; }
+  .journey-route-ink { stroke-dashoffset: 0 !important; }
+  .journey-motion .journey-visible .journey-card, .journey-motion .journey-visible .journey-node { animation: none; }
+}
