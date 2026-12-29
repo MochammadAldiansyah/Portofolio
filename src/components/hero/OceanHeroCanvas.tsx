@@ -26,14 +26,17 @@ interface WaterRipple {
   speed: number;
 }
 
-export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string }>(
-  ({ className = '' }, ref) => {
+export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string; active?: boolean }>(
+  ({ className = '', active = true }, ref) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const dropletsRef = useRef<SplashDroplet[]>([]);
     const ripplesRef = useRef<WaterRipple[]>([]);
     const timeRef = useRef<number>(0);
+    const activeRef = useRef<boolean>(active);
+    activeRef.current = active;
 
     const triggerSplash = (clientX: number, clientY: number, intensity: number = 1) => {
+      if (!activeRef.current) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -78,6 +81,7 @@ export const OceanHeroCanvas = forwardRef<OceanHeroHandle, { className?: string 
     };
 
     const triggerRipple = (clientX: number, clientY: number, size: number = 75) => {
+      if (!activeRef.current) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();

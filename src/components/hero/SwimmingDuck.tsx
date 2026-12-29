@@ -5,6 +5,7 @@ import type { PanInfo } from 'framer-motion';
 export type DuckExpression = 'normal' | 'lifted' | 'impact' | 'happy';
 
 interface SwimmingDuckProps {
+  active?: boolean;
   expression?: DuckExpression;
   onDuckDrop: (clientX: number, clientY: number, velocity: number, duckRect?: DOMRect) => void;
   onDuckSwim: (clientX: number, clientY: number) => void;
@@ -39,6 +40,7 @@ const createShuffledDeck = (items: string[], lastItem?: string): string[] => {
 };
 
 export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
+  active = true,
   expression = 'normal',
   onDuckDrop,
   onDuckSwim,
@@ -71,6 +73,8 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
   }, [expression, y]);
 
   useEffect(() => {
+    if (!active) return;
+
     const blinkInterval = setInterval(() => {
       setIsBlinking(true);
       setTimeout(() => {
@@ -79,11 +83,11 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
     }, 4200);
 
     return () => clearInterval(blinkInterval);
-  }, []);
+  }, [active]);
 
   useEffect(() => {
-    if (isGrabbed || isWaddling) {
-      setCurrentQuip(null);
+    if (isGrabbed || isWaddling || !active) {
+      if (isGrabbed || isWaddling) setCurrentQuip(null);
       return;
     }
 
@@ -107,11 +111,11 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
     }, 7200);
 
     return () => clearInterval(quipInterval);
-  }, [isGrabbed, isWaddling]);
+  }, [active, isGrabbed, isWaddling]);
 
   // swimming loop across the screen with collision check
   useEffect(() => {
-    if (isGrabbed || isWaddling) return;
+    if (isGrabbed || isWaddling || !active) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -146,7 +150,7 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
 
     animId = requestAnimationFrame(swimLoop);
     return () => cancelAnimationFrame(animId);
-  }, [isGrabbed, isWaddling, onDuckSwim, x]);
+  }, [active, isGrabbed, isWaddling, onDuckSwim, x]);
 
   // moving upward back into shallow water
   useEffect(() => {
@@ -262,17 +266,19 @@ export const SwimmingDuck: React.FC<SwimmingDuckProps> = ({
         animate={
           isGrabbed
             ? { rotate: 12, y: 0 }
-            : isWaddling
-              ? {
-                rotate: [-7, 7, -7],
-                y: [0, -4, 0]
-              }
-              : currentExpression === 'impact'
-                ? { rotate: -10, y: -4 }
-                : {
-                  y: [0, -6, 0, 5, 0],
-                  rotate: [0, -2, 0, 2, 0]
+            : !active
+              ? { rotate: 0, y: 0 }
+              : isWaddling
+                ? {
+                  rotate: [-7, 7, -7],
+                  y: [0, -4, 0]
                 }
+                : currentExpression === 'impact'
+                  ? { rotate: -10, y: -4 }
+                  : {
+                    y: [0, -6, 0, 5, 0],
+                    rotate: [0, -2, 0, 2, 0]
+                  }
         }
         transition={{
           repeat: isGrabbed || currentExpression === 'impact' ? 0 : Infinity,

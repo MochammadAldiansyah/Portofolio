@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowDown, Download, ExternalLink } from 'lucide-react';
+import { useElementVisible } from '../../hooks/useElementVisible';
 import { OceanHeroCanvas } from './OceanHeroCanvas';
 import type { OceanHeroHandle } from './OceanHeroCanvas';
 import { HeroPhysicsStage } from './HeroPhysicsStage';
@@ -14,9 +15,11 @@ import { TactileButton } from '../ui/TactileButton';
 import { profileData } from '../../data/portfolioData';
 
 export const HeroSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const oceanRef = useRef<OceanHeroHandle | null>(null);
   const stageRef = useRef<HeroPhysicsStageHandle | null>(null);
   const crabRef = useRef<BeachCrabHandle | null>(null);
+  const isHeroVisible = useElementVisible(sectionRef);
   const [duckExpression, setDuckExpression] = useState<DuckExpression>('normal');
 
   const collisionCooldownRef = useRef<boolean>(false);
@@ -89,14 +92,15 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex flex-col justify-between pt-16 pb-10 overflow-hidden select-none">
+    <section ref={sectionRef} className="relative w-full h-screen min-h-[700px] flex flex-col justify-between pt-16 pb-10 overflow-hidden select-none">
       <div className="absolute inset-0 z-0 pointer-events-auto">
-        <OceanHeroCanvas ref={oceanRef} />
+        <OceanHeroCanvas ref={oceanRef} active={isHeroVisible} />
       </div>
 
-      <FlyingSeagull />
+      <FlyingSeagull active={isHeroVisible} />
 
       <SwimmingDuck
+        active={isHeroVisible}
         expression={duckExpression}
         onDuckDrop={handleDuckDrop}
         onDuckSwim={handleDuckSwim}
@@ -104,7 +108,7 @@ export const HeroSection: React.FC = () => {
         onDuckWaddle={checkDuckCrabCollision}
       />
 
-      <BeachCrab ref={crabRef} />
+      <BeachCrab ref={crabRef} active={isHeroVisible} />
 
       <BeachDecorations />
 
@@ -112,6 +116,7 @@ export const HeroSection: React.FC = () => {
         <div className="w-full flex flex-col items-center text-center">
           <HeroPhysicsStage
             ref={stageRef}
+            active={isHeroVisible}
             onSplash={handleSplash}
             onRipple={handleRipple}
             onDuckExpressionChange={setDuckExpression}

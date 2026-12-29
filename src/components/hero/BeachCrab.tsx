@@ -33,7 +33,7 @@ const createShuffledDeck = (items: string[], lastItem?: string): string[] => {
   return deck;
 };
 
-export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
+export const BeachCrab = forwardRef<BeachCrabHandle, { active?: boolean }>(({ active = true }, ref) => {
   const screenInitialWidth = typeof window !== 'undefined' ? window.innerWidth + 80 : 1500;
   const x = useMotionValue(screenInitialWidth);
   const [currentQuip, setCurrentQuip] = useState<string | null>(null);
@@ -70,6 +70,8 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
   }));
 
   useEffect(() => {
+    if (!active) return;
+
     let animId: number;
     let lastTime = performance.now();
 
@@ -95,9 +97,11 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
 
     animId = requestAnimationFrame(scuttleLoop);
     return () => cancelAnimationFrame(animId);
-  }, [x]);
+  }, [active, x]);
 
   useEffect(() => {
+    if (!active) return;
+
     const quipInterval = setInterval(() => {
       if (crabRef.current && !isStunnedRef.current) {
         const rect = crabRef.current.getBoundingClientRect();
@@ -118,7 +122,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
     }, 8800);
 
     return () => clearInterval(quipInterval);
-  }, []);
+  }, [active]);
 
   return (
     <motion.div
@@ -131,11 +135,11 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
       className="z-20 select-none bottom-28 sm:bottom-36 md:bottom-[185px] scale-[0.75] sm:scale-[0.85] md:scale-100 origin-bottom"
     >
       <motion.div
-        animate={{
+        animate={active ? {
           x: knockbackDir,
           y: isStunned ? [0, -2, 0, 2, 0] : [0, -3, 0, -3, 0],
           rotate: isStunned ? [-6, 6, -6, 6, -6] : [-2, 2, -2, 2, -2]
-        }}
+        } : { x: 0, y: 0, rotate: 0 }}
         transition={{
           x: { duration: 0.8, ease: 'easeOut' },
           y: { repeat: Infinity, duration: isStunned ? 0.4 : 0.8, ease: 'easeInOut' },
@@ -206,7 +210,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
 
           <path d="M20 20 C14 16, 10 12, 10 8" stroke="#EA580C" strokeWidth="3" strokeLinecap="round" />
           <motion.g
-            animate={isStunned ? { rotate: [-10, 10, -10] } : { rotate: [0, -12, 0] }}
+            animate={!active ? { rotate: 0 } : isStunned ? { rotate: [-10, 10, -10] } : { rotate: [0, -12, 0] }}
             transition={{ repeat: Infinity, duration: isStunned ? 0.35 : 1.4, ease: 'easeInOut' }}
             style={{ transformOrigin: '10px 8px' }}
           >
@@ -216,7 +220,7 @@ export const BeachCrab = forwardRef<BeachCrabHandle>((_props, ref) => {
 
           <path d="M42 20 C48 16, 52 12, 52 8" stroke="#EA580C" strokeWidth="3" strokeLinecap="round" />
           <motion.g
-            animate={isStunned ? { rotate: [10, -10, 10] } : { rotate: [0, 12, 0] }}
+            animate={!active ? { rotate: 0 } : isStunned ? { rotate: [10, -10, 10] } : { rotate: [0, 12, 0] }}
             transition={{ repeat: Infinity, duration: isStunned ? 0.35 : 1.4, ease: 'easeInOut', delay: 0.15 }}
             style={{ transformOrigin: '52px 8px' }}
           >

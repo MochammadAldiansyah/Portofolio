@@ -48,13 +48,14 @@ const LETTER_SIZE =
   'text-[clamp(24px,6.8vw,36px)] sm:text-[clamp(26px,3.1vw,40px)] md:text-[clamp(28px,3.0vw,42px)] lg:text-[clamp(30px,2.9vw,46px)]';
 
 interface HeroPhysicsStageProps {
+  active?: boolean;
   onSplash: (clientX: number, clientY: number, intensity: number) => void;
   onRipple: (clientX: number, clientY: number, size?: number) => void;
   onDuckExpressionChange?: (expression: DuckExpression) => void;
 }
 
 export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsStageProps>(
-  ({ onSplash, onRipple, onDuckExpressionChange }, ref) => {
+  ({ active = true, onSplash, onRipple, onDuckExpressionChange }, ref) => {
     const [letters, setLetters] = useState<LetterData[]>(() =>
       INITIAL_LETTERS.map((item) => ({
         ...item,
@@ -67,7 +68,10 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
     const [duckExpression, setDuckExpression] = useState<DuckExpression>('normal');
     const duckImpactTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const lastRippleTimeRef = useRef<number>(0);
+    const lastHitRippleTimeRef = useRef<number>(0);
     const returnTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const activeRef = useRef<boolean>(active);
+    activeRef.current = active;
 
     const updateDuckExpression = useCallback((expr: DuckExpression) => {
       setDuckExpression(expr);
@@ -201,6 +205,8 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
     };
 
     const handleDuckSwim = (duckX: number, duckY: number) => {
+      if (!activeRef.current) return;
+
       // ripple rate
       const now = performance.now();
       if (now - lastRippleTimeRef.current > 380) {
@@ -209,6 +215,7 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
       }
 
       let didHitLetter = false;
+      const hitLetterPositions: { x: number; y: number }[] = [];
 
       // letter collision check
       setLetters((prev) => {
@@ -236,7 +243,7 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
             const pushX = dx >= 0 ? (isMobile ? 8 : 14) : (isMobile ? -4 : -6);
             const wobble = dy >= 0 ? 8 : -8;
 
-            onRipple(letterCenterX, letterCenterY, 55);
+            hitLetterPositions.push({ x: letterCenterX, y: letterCenterY });
 
             return {
               ...letter,
@@ -253,6 +260,15 @@ export const HeroPhysicsStage = forwardRef<HeroPhysicsStageHandle, HeroPhysicsSt
       });
 
       if (didHitLetter) {
+        // While the duck keeps touching letters, spawn at most one hit ripple per 380ms
+        // (was one per letter per 50ms check — dozens of ripples per second).
+        if (now - lastHitRippleTimeRef.current > 380) {
+          lastHitRippleTimeRef.current = now;
+          for (const pos of hitLetterPositions) {
+            onRipple(pos.x, pos.y, 55);
+          }
+        }
+
         updateDuckExpression('impact');
         if (duckImpactTimeoutRef.current) clearTimeout(duckImpactTimeoutRef.current);
         duckImpactTimeoutRef.current = setTimeout(() => {

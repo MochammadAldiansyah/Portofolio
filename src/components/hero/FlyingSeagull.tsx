@@ -31,7 +31,7 @@ const ALTITUDE_ZONES = [
   { min: 58, max: 68 }
 ];
 
-export const FlyingSeagull: React.FC = () => {
+export const FlyingSeagull: React.FC<{ active?: boolean }> = ({ active = true }) => {
   const [direction, setDirection] = useState<'ltr' | 'rtl'>('ltr');
   const [altitudePercent, setAltitudePercent] = useState<number>(14);
   const [currentQuip, setCurrentQuip] = useState<string | null>(null);
@@ -43,6 +43,8 @@ export const FlyingSeagull: React.FC = () => {
   const lastQuipRef = useRef<string>('');
 
   useEffect(() => {
+    if (!active) return;
+
     let animId: number;
     let lastTime = performance.now();
 
@@ -87,9 +89,11 @@ export const FlyingSeagull: React.FC = () => {
 
     animId = requestAnimationFrame(flightLoop);
     return () => cancelAnimationFrame(animId);
-  }, [direction, x]);
+  }, [active, direction, x]);
 
   useEffect(() => {
+    if (!active) return;
+
     const quipInterval = setInterval(() => {
       if (seagullRef.current) {
         const rect = seagullRef.current.getBoundingClientRect();
@@ -110,7 +114,7 @@ export const FlyingSeagull: React.FC = () => {
     }, 8500);
 
     return () => clearInterval(quipInterval);
-  }, []);
+  }, [active]);
 
   return (
     <motion.div
@@ -125,10 +129,10 @@ export const FlyingSeagull: React.FC = () => {
     >
       <div className={`relative ${direction === 'rtl' ? '-scale-x-100' : 'scale-x-100'}`}>
         <motion.div
-          animate={{
+          animate={active ? {
             y: [0, -8, 2, -6, 0],
             rotate: direction === 'ltr' ? [-1, 2, -1, -2, -1] : [1, -2, 1, 2, 1]
-          }}
+          } : { y: 0, rotate: 0 }}
           transition={{
             repeat: Infinity,
             duration: 2.2,
@@ -173,14 +177,14 @@ export const FlyingSeagull: React.FC = () => {
 
             <motion.path
               initial={{ d: 'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z' }}
-              animate={{
+              animate={active ? {
                 d: [
                   'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z',
                   'M22 22 C26 14, 36 12, 44 14 C36 18, 30 20, 22 22 Z',
                   'M22 22 C26 28, 36 34, 44 32 C36 26, 30 24, 22 22 Z',
                   'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z'
                 ]
-              }}
+              } : { d: 'M22 22 C26 6, 36 2, 44 4 C36 12, 30 18, 22 22 Z' }}
               transition={{
                 repeat: Infinity,
                 duration: 0.65,
